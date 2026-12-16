@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>싱크홀 러시 · Sinkhole Rush</title>
+<meta name="description" content="작은 것부터 꿀꺽, 도시를 통째로 삼키는 구멍 게임! 해피찌와 함께 1등에 도전해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="싱크홀 러시 · 구멍 삼키기 게임">
+<meta property="og:description" content="작은 것부터 꿀꺽, 도시를 통째로 삼켜라! 내 점수를 이길 수 있어?">
+<meta property="og:image" content="https://happyzzi.github.io/sinkholerush/icon-512.png">
+<meta property="og:url" content="https://happyzzi.github.io/sinkholerush/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon-512.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: -apple-system, "Apple SD Gothic Neo", sans-serif; color: #13233a;
+    background: linear-gradient(180deg, #ffd9c2 0%, #ffeedd 55%, #dff5d0 100%); }
+  .card { width: min(380px, 90vw); text-align: center; padding: 28px 22px 24px; background: #fff; border-radius: 28px; box-shadow: 0 6px 0 rgba(19,35,58,.12), 0 20px 40px rgba(19,35,58,.15); }
+  .icon { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 4px 12px rgba(19,35,58,.2); }
+  h1 { margin: 14px 0 4px; font-size: 26px; }
+  p { margin: 0 0 18px; color: #5b6b80; line-height: 1.5; }
+  a.btn { display: block; margin: 10px 0; padding: 14px; border-radius: 16px; font-size: 17px; font-weight: 700; text-decoration: none; color: #fff; }
+  .ios { background: #13233a; } .and { background: #2fbf5e; } .web { background: #fff; color: #1fa6ee !important; box-shadow: inset 0 0 0 2.5px #9fdcff; }
+  .soon { display: block; margin: 10px 0; padding: 12px; border-radius: 16px; background: #eef4fa; color: #5b6b80; font-size: 15px; }
+  small { display: block; margin-top: 14px; color: #8796a8; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="icon" src="icon-512.png" alt="싱크홀 러시">
+  <h1 id="t">싱크홀 러시</h1>
+  <p id="d">작은 것부터 꿀꺽, 도시를 통째로 삼켜라!<br>친구 점수를 이겨 보세요 🔥</p>
+  <a class="btn ios" id="ios" href="https://apps.apple.com/app/id6845573182">App Store에서 받기</a>
+  <a class="btn and" id="and" href="https://play.google.com/store/apps/details?id=com.happyzzi.sinkholerush">Google Play에서 받기</a>
+  <span class="soon" id="soon">안드로이드는 곧 출시돼요!</span>
+  <a class="btn web" id="web" href="https://claude.ai/artifact/BmM2bWXNZvcos2AJaD63rx">웹에서 바로 해 보기</a>
+  <small id="by">해피찌가 만든 게임</small>
+</div>
+<script>
+  // ★ 구글 플레이 정식 출시(프로덕션) 되면 true 로만 바꾸면 됨 (앱은 고칠 필요 없음)
+  var PLAY_LIVE = false;
+  var ua = navigator.userAgent || '', ko = /^ko/i.test(navigator.language || 'ko');
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), isAnd = /Android/i.test(ua);
+  if (!ko) {
+    document.documentElement.lang = 'en';
+    document.getElementById('t').textContent = 'Sinkhole Rush';
+    document.getElementById('d').innerHTML = 'Swallow small things first, then the whole city!<br>Can you beat your friend’s score? 🔥';
+    document.getElementById('ios').textContent = 'Download on the App Store';
+    document.getElementById('and').textContent = 'Get it on Google Play';
+    document.getElementById('soon').textContent = 'Android version coming soon!';
+    document.getElementById('web').textContent = 'Play now in your browser';
+    document.getElementById('by').textContent = 'A game by Happyzzi';
+  }
+  document.getElementById(PLAY_LIVE ? 'soon' : 'and').style.display = 'none';
+  // 폰이면 바로 스토어로 (링크 미리보기 봇은 스크립트를 안 돌려서 위의 소개 정보가 보임)
+  if (isIOS) location.replace(document.getElementById('ios').href);
+  else if (isAnd && PLAY_LIVE) location.replace(document.getElementById('and').href);
+</script>
+</body>
+</html>
