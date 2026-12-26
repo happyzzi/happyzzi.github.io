@@ -34,7 +34,7 @@
 </div>
 <script>
   // ★ 출시되면 여기만 고치면 됨 (앱은 고칠 필요 없음): 앱스토어 숫자 ID, 구글 정식 출시 여부
-  var IOS_ID = '', PLAY_LIVE = false;
+  var IOS_ID = '6850696643', PLAY_LIVE = false;
   var ua = navigator.userAgent || '', ko = /^ko/i.test(navigator.language || 'ko'), $ = function (i) { return document.getElementById(i); };
   var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document), isAnd = /Android/i.test(ua);
   if (!ko) {
@@ -45,6 +45,7 @@
   }
   if (IOS_ID) $('ios').href = 'https://apps.apple.com/app/id' + IOS_ID; else $('ios').style.display = 'none';
   if (!PLAY_LIVE) $('and').style.display = 'none';
+  if (IOS_ID && !PLAY_LIVE) $('soon').textContent = ko ? 'Google Play는 곧 출시돼요!' : 'Coming soon to Google Play!';
   if (IOS_ID && PLAY_LIVE) $('soon').style.display = 'none';
   if (isIOS && IOS_ID) location.replace($('ios').href);
   else if (isAnd && PLAY_LIVE) location.replace($('and').href);
